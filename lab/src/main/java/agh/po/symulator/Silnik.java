@@ -4,7 +4,7 @@ public class Silnik extends Komponent{
     protected int maxobroty;
     protected int obroty;
 
-    public Silnik(String nazwa, double waga, double cena){
+    public Silnik(String nazwa, double waga, double cena, int maxobroty){
         super(nazwa,waga,cena);
         this.maxobroty = maxobroty;
         this.obroty = 0;
