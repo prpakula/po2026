@@ -23,7 +23,7 @@ public class Samochód {
         this.silnik.uruchom();
     }
 
-    this void wylacz(){
+    public void wylacz(){
         this.stanWlaczenia = false;
         this.silnik.zatrzymaj();
         this.skrzynia.zerujBieg();
@@ -38,5 +38,25 @@ public class Samochód {
         System.out.println("Pozycja: " + aktualnaPozycja.getPozycja());
     }
 
+    public static void main(String[] args) {
+        Sprzęgło sprzeglo = new Sprzęgło("Sachs", 5.5, 450.0);
+        SkrzyniaBiegów skrzynia = new SkrzyniaBiegów("Manualna 5", 45.0, 2500.0, 6, sprzeglo);
+        Silnik silnik = new Silnik("1.6 Benzyna", 120.0, 5000.0, 6500);
+        Pozycja pozycja = new Pozycja(0, 0);
 
+        Samochód auto = new Samochód("Rz 9379G", "Focus", silnik, skrzynia, pozycja);
+
+        auto.wlacz();
+
+        sprzeglo.wcisnij();
+        skrzynia.zwiekszBieg();   // bieg 1
+        skrzynia.zwiekszBieg();   // bieg 2
+        skrzynia.zmniejszBieg();  // powrót na bieg 1
+        sprzeglo.zwolnij();
+
+        auto.wyswietlStan();
+
+        auto.wylacz();
+        auto.wyswietlStan();
+    }
 }
