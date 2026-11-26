@@ -34,6 +34,10 @@ public class Silnik extends Komponent{
         }
     }
 
+    public int getObroty() {
+        return obroty;
+    }
+
 
 
 }
