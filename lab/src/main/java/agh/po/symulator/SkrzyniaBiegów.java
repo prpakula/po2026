@@ -15,10 +15,11 @@ public class SkrzyniaBiegów extends Komponent {
     }
 
     public void zwiekszBieg() {
-        // Zmieniamy bieg tylko, jeśli sprzęgło jest wciśnięte i nie przekraczamy limitu[cite: 3]
         if (sprzeglo.getStanSprzegla() && aktualnyBieg < iloscBiegow) {
             aktualnyBieg++;
             aktualnePrzelozenie = aktualnyBieg * 0.5; // proste przykładowe przeliczenie
+        } else {
+
         }
     }
 

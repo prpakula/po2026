@@ -29,6 +29,22 @@ public class Samochód {
         this.skrzynia.zerujBieg();
     }
 
+    public void jedzDo(Pozycja cel){
+        double dt = 10;
+        this.aktualnaPozycja.przemiesc(dt,getAktPredkosc(),cel);
+    }
+
+    public double getAktPredkosc(){
+        if(!stanWlaczenia || skrzynia.getSprzeglo().getStanSprzegla()){
+            return 0.0;
+        }
+        double A = 0.02;
+        return A * silnik.getObroty() * skrzynia.getAktPrzelozenie();
+
+    }
+
+
+
     public void wyswietlStan() {
         System.out.println("=== STAN SAMOCHODU (" + model + ") ===");
         System.out.println("Włączony: " + stanWlaczenia);
@@ -39,7 +55,7 @@ public class Samochód {
     }
 
     public static void main(String[] args) {
-        Sprzęgło sprzeglo = new Sprzęgło("Sachs", 5.5, 450.0);
+        Sprzęgło sprzeglo = new Sprzęgło("Zwykłe", 5.5, 450.0);
         SkrzyniaBiegów skrzynia = new SkrzyniaBiegów("Manualna 5", 45.0, 2500.0, 6, sprzeglo);
         Silnik silnik = new Silnik("1.6 Benzyna", 120.0, 5000.0, 6500);
         Pozycja pozycja = new Pozycja(0, 0);
@@ -56,7 +72,14 @@ public class Samochód {
 
         auto.wyswietlStan();
 
-        auto.wylacz();
+
         auto.wyswietlStan();
+
+        auto.jedzDo((new Pozycja(500,500)));
+        System.out.println((auto.aktualnaPozycja.getPozycja()));
+
+        System.out.println(silnik.getObroty());
+        auto.wylacz();
+        System.out.println(silnik.getObroty());
     }
 }
