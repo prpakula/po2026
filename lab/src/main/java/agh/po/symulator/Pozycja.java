@@ -21,6 +21,10 @@ public class Pozycja {
 
 
     public void przemiesc(double dt,double v, Pozycja cel){
+        if(cel == null || dt<= 0 || v<= 0){
+            return;
+        }
+
         double dx = cel.getX() - this.getX();
         double dy = cel.getY() - this.getY();
         double odleglosc = Math.sqrt(dx*dx + dy*dy);

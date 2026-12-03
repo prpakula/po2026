@@ -15,16 +15,20 @@ public class SkrzyniaBiegów extends Komponent {
     }
 
     public void zwiekszBieg() {
-        if (sprzeglo.getStanSprzegla() && aktualnyBieg < iloscBiegow) {
+        if (!sprzeglo.getStanSprzegla()) {
+            throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła!");
+        }
+        if (aktualnyBieg < iloscBiegow) {
             aktualnyBieg++;
-            aktualnePrzelozenie = aktualnyBieg * 0.5; // proste przykładowe przeliczenie
-        } else {
-
+            aktualnePrzelozenie = aktualnyBieg * 0.5;
         }
     }
 
     public void zmniejszBieg() {
-        if (sprzeglo.getStanSprzegla() && aktualnyBieg > 0) {
+        if (!sprzeglo.getStanSprzegla()) {
+            throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła!");
+        }
+        if (aktualnyBieg > 0) {
             aktualnyBieg--;
             aktualnePrzelozenie = aktualnyBieg * 0.5;
         }

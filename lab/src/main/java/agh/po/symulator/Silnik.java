@@ -22,8 +22,8 @@ public class Silnik extends Komponent{
         this.obroty = 0;
     }
 
-    public  void  zmniejjszObroty(){
-        if(obroty >= 1200){
+    public  void  zmniejszObroty(){
+        if(obroty >= 1300){
             this.obroty -= 500;
         }
     }

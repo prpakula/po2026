@@ -29,9 +29,15 @@ public class Samochód {
         this.skrzynia.zerujBieg();
     }
 
-    public void jedzDo(Pozycja cel){
-        double dt = 10;
-        this.aktualnaPozycja.przemiesc(dt,getAktPredkosc(),cel);
+    public void jedzDo(Pozycja cel) {
+        double v = getAktPredkosc();
+        if (v <= 0 || cel == null) {
+            return;
+        }
+        double dt = 0.1;
+        while (aktualnaPozycja.getX() != cel.getX() || aktualnaPozycja.getY() != cel.getY()) {
+            aktualnaPozycja.przemiesc(dt, v, cel);
+        }
     }
 
     public double getAktPredkosc(){
