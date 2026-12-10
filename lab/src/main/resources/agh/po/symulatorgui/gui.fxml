@@ -64,8 +64,8 @@
                                         </GridPane>
                                         <HBox spacing="8.0">
                                             <children>
-                                                <Button fx:id="wlaczButton" maxWidth="1.7976931348623157E308" onAction="#onWlaczButton" text="Włącz" HBox.hgrow="ALWAYS"/>
-                                                <Button fx:id="wylaczButton" maxWidth="1.7976931348623157E308" onAction="#onWylaczButton" text="Wyłącz" HBox.hgrow="ALWAYS"/>
+                                                <Button fx:id="wlaczButton" maxWidth="1.7976931348623157E308" onAction="#onWlaczButton" text="Odpal" HBox.hgrow="ALWAYS"/>
+                                                <Button fx:id="wylaczButton" maxWidth="1.7976931348623157E308" onAction="#onWylaczButton" text="Zgaś" HBox.hgrow="ALWAYS"/>
                                             </children>
                                         </HBox>
                                     </children>
