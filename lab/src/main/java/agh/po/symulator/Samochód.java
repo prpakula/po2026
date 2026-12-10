@@ -60,6 +60,34 @@ public class Samochód {
         System.out.println("Pozycja: " + aktualnaPozycja.getPozycja());
     }
 
+    public String getNrRejest() {
+        return nrRejest;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public Silnik getSilnik() {
+        return silnik;
+    }
+
+    public SkrzyniaBiegów getSkrzynia() {
+        return skrzynia;
+    }
+
+    public Pozycja getAktualnaPozycja() {
+        return aktualnaPozycja;
+    }
+
+    public double getWaga() {
+        return silnik.getWaga() + skrzynia.getWaga() + skrzynia.getSprzeglo().getWaga();
+    }
+
+    @Override
+    public String toString() {
+        return model + " (" + nrRejest + ")";
+    }
     public static void main(String[] args) {
         Sprzęgło sprzeglo = new Sprzęgło("Zwykłe", 5.5, 450.0);
         SkrzyniaBiegów skrzynia = new SkrzyniaBiegów("Manualna 5", 45.0, 2500.0, 6, sprzeglo);
