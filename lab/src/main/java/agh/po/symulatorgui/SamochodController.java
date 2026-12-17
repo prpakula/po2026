@@ -12,7 +12,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
 
     @FXML private TextField modelTextField;
     @FXML private TextField nrRejestracyjnyTextField;
@@ -58,27 +58,38 @@ public class SamochodController {
         focusImage = new Image(getClass().getResource("/images/car.jpg").toExternalForm());
         t50Image = new Image(getClass().getResource("/images/T50.png").toExternalForm());
 
-        // Auto 1: Ford Focus RS
         Sprzęgło sprzeglo1 = new Sprzęgło("Sportowe", 12.0, 1500.0);
         SkrzyniaBiegów skrzynia1 = new SkrzyniaBiegów("Manualna 6b", 45.0, 4500.0, 6, sprzeglo1);
         Silnik silnik1 = new Silnik("2.3 EcoBoost", 160.0, 12000.0, 6800);
         samochody.add(new Samochód("RZ 9379G", "Ford Focus RS", silnik1, skrzynia1, new Pozycja(0, 0)));
 
-        // Auto 2: GMA T50
         Sprzęgło sprzeglo2 = new Sprzęgło("3-tarczowe", 5.0, 45000.0);
         SkrzyniaBiegów skrzynia2 = new SkrzyniaBiegów("Manualna 6b Xtrac", 80.5, 350000.0, 6, sprzeglo2);
         Silnik silnik2 = new Silnik("3.9 V12 Cosworth GMA", 178.0, 1500000.0, 12100);
         samochody.add(new Samochód("123456", "GMA T50", silnik2, skrzynia2, new Pozycja(50, 50)));
 
         carComboBox.setItems(samochody);
+        carComboBox.setOnAction(event ->
+                ustawAktywny(carComboBox.getSelectionModel().getSelectedItem())
+        );
+
         carComboBox.getSelectionModel().selectFirst();
-        samochod = carComboBox.getSelectionModel().getSelectedItem();
+        ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+    }
 
-        carComboBox.setOnAction(event -> {
-            samochod = carComboBox.getSelectionModel().getSelectedItem();
-            refresh();
-        });
+    private void ustawAktywny(Samochód nowy) {
+        if (samochod != null) {
+            samochod.removeListener(this);
+        }
+        samochod = nowy;
+        if (samochod != null) {
+            samochod.addListener(this);
+        }
+        refresh();
+    }
 
+    @Override
+    public void update() {
         refresh();
     }
 
@@ -104,34 +115,29 @@ public class SamochodController {
             return;
         }
 
-        // Samochód
         modelTextField.setText(samochod.getModel());
         nrRejestracyjnyTextField.setText(samochod.getNrRejest());
         wagaTextField.setText(String.valueOf(samochod.getWaga()));
         predkoscTextField.setText(String.valueOf(samochod.getAktPredkosc()));
 
-        // Skrzynia biegów
         SkrzyniaBiegów skrzynia = samochod.getSkrzynia();
         skrzyniaNazwaTextField.setText(skrzynia.getNazwa());
         skrzyniaCenaTextField.setText(String.valueOf(skrzynia.getCena()));
         skrzyniaWagaTextField.setText(String.valueOf(skrzynia.getWaga()));
         biegTextField.setText(String.valueOf(skrzynia.getAktBieg()));
 
-        // Silnik
         Silnik silnik = samochod.getSilnik();
         silnikNazwaTextField.setText(silnik.getNazwa());
         silnikCenaTextField.setText(String.valueOf(silnik.getCena()));
         silnikWagaTextField.setText(String.valueOf(silnik.getWaga()));
         obrotyTextField.setText(String.valueOf(silnik.getObroty()));
 
-        // Sprzęgło
         Sprzęgło sprzeglo = skrzynia.getSprzeglo();
         sprzegloNazwaTextField.setText(sprzeglo.getNazwa());
         sprzegloCenaTextField.setText(String.valueOf(sprzeglo.getCena()));
         sprzegloWagaTextField.setText(String.valueOf(sprzeglo.getWaga()));
         sprzegloStanTextField.setText(sprzeglo.getStanSprzegla() ? "Wciśnięte" : "Zwolnione");
 
-        // Ikona i położenie samochodu na mapie
         if (samochod.getModel().contains("T50")) {
             carImageView.setImage(t50Image);
         } else {
@@ -145,64 +151,56 @@ public class SamochodController {
     private void onWlaczButton() {
         if (samochod == null) return;
         samochod.wlacz();
-        refresh();
     }
 
     @FXML
     private void onWylaczButton() {
         if (samochod == null) return;
         samochod.wylacz();
-        refresh();
     }
 
     @FXML
     private void onZwiekszBiegButton() {
         if (samochod == null) return;
         try {
-            samochod.getSkrzynia().zwiekszBieg();
+            samochod.zwiekszBieg();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onZmniejszBiegButton() {
         if (samochod == null) return;
         try {
-            samochod.getSkrzynia().zmniejszBieg();
+            samochod.zmniejszBieg();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onDodajGazuButton() {
         if (samochod == null) return;
-        samochod.getSilnik().zwiekszObroty();
-        refresh();
+        samochod.dodajGazu();
     }
 
     @FXML
     private void onUjmijGazuButton() {
         if (samochod == null) return;
-        samochod.getSilnik().zmniejszObroty();
-        refresh();
+        samochod.ujmijGazu();
     }
 
     @FXML
     private void onWcisnijSprzegloButton() {
         if (samochod == null) return;
-        samochod.getSkrzynia().getSprzeglo().wcisnij();
-        refresh();
+        samochod.wcisnijSprzeglo();
     }
 
     @FXML
     private void onZwolnijSprzegloButton() {
         if (samochod == null) return;
-        samochod.getSkrzynia().getSprzeglo().zwolnij();
-        refresh();
+        samochod.zwolnijSprzeglo();
     }
 
     @FXML
@@ -211,11 +209,10 @@ public class SamochodController {
             samochody.remove(samochod);
             if (!samochody.isEmpty()) {
                 carComboBox.getSelectionModel().selectFirst();
-                samochod = carComboBox.getSelectionModel().getSelectedItem();
+                ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
             } else {
-                samochod = null;
+                ustawAktywny(null);
             }
-            refresh();
         }
     }
 
